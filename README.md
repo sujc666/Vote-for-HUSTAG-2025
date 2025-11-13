@@ -1,48 +1,58 @@
 # Vote for HUSTAG 2025
 
-This is a WeChat Mini-Program designed for a voting event. It allows users to vote for different departments and programs, with features like student ID validation and real-time vote submission. The results can be exported to an Excel file via a cloud function.
+## 项目简介
+Vote for HUSTAG 2025 是一个基于微信小程序和微信云开发的投票系统，旨在为华中科技大学学生社团相关评选活动提供便捷的线上投票与数据管理解决方案。
 
-## ? Features
+## 技术栈
+- **前端**：微信小程序（WXML, WXSS, JavaScript）
+- **后端**：微信云开发（云函数、云数据库、云存储）
+- **服务端逻辑**：Node.js（`wx-server-sdk`）
+- **数据导出**：`node-xlsx` 库（用于Excel格式数据导出）
 
-- ?? **WeChat Mini-Program Interface**: A user-friendly interface for voting.
-- ?? **Student ID Validation**: A pop-up modal requires users to input their student ID before proceeding.
-- ??? **Dynamic Voting Categories**: Users can select a department and a program to vote for from dropdown menus.
-- ?? **Real-time Data Submission**: Votes are submitted to a cloud database in real-time.
-- ?? **Cloud Functions**:
-    - `excel`: A cloud function to aggregate voting data and export it as an `.xlsx` file to cloud storage.
-    - `cloudFunction`: A basic cloud function to get user's `openid`, `appid`, and `unionid`.
-- ?? **Custom Styling**: Custom WXSS for styling the UI components, including pop-ups, buttons, and dropdowns.
-- ?? **Automatic Updates**: The mini-program checks for new versions and prompts the user to update.
-
-## ??? Technologies Used
-
-- **Frontend**: WeChat Mini-Program (WXML, WXSS, JavaScript)
-- **Backend**: WeChat Cloud Development (Cloud Functions, Cloud Database, Cloud Storage)
-- **Server-side Logic**: Node.js (`wx-server-sdk`)
-- **Excel Export**: `node-xlsx` library
-
-## ?? Project Structure
-
+## 项目结构
 ```
 .
-������ cloudfunctions/
-��   ������ excel/
-��       ������ index.js        # Cloud function for exporting data to Excel
-��       ������ package.json
-������ miniprogram/
-��   ������ pages/
-��   ��   ������ home/           # Home page
-��   ��   ������ vote/           # Voting page
-��   ������ app.js              # App logic
-��   ������ app.json            # App configuration
-��   ������ app.wxss            # Global styles
-������ project.config.json     # Project configuration
+├── cloudfunctions/          # 云函数目录
+│   ├── excel/               # 数据导出Excel云函数
+│   │   ├── index.js         # 云函数逻辑
+│   │   ├── package.json     # 依赖配置
+│   ├── cloudFunction/       # 通用云函数
+│   └── getUsers/            # 用户相关云函数
+├── miniprogram/             # 小程序前端目录
+│   ├── pages/               # 页面目录
+│   │   ├── home/            # 首页
+│   │   ├── vote/            # 投票页
+│   │   ├── index/           # 介绍页
+│   │   └── logs/            # 日志页
+│   ├── image/               # 图片资源目录
+│   ├── app.js               # 应用入口逻辑
+│   ├── app.json             # 应用配置
+│   └── app.wxss             # 全局样式
+├── project.config.json      # 项目配置
+└── sitemap.json             # 小程序页面路径配置
 ```
 
-## ?? Getting Started
+## 功能特点
+1. 提供直观的投票界面，支持用户便捷参与投票
+2. 基于微信云开发，无需自建服务器，快速部署
+3. 实现投票数据的云端存储与管理
+4. 支持将投票数据导出为Excel格式，方便统计分析
+5. 集成用户信息获取功能，确保投票身份的真实性
 
-1.  Clone the repository.
-2.  Open the project in WeChat DevTools.
-3.  Replace the cloud environment ID in `app.js` and `cloudfunctions/excel/index.js` with your own.
-4.  Deploy the cloud functions (`excel`, `cloudFunction`) to your WeChat Cloud Development environment.
-5.  Run the mini-program.
+## 快速开始
+1. 克隆本仓库到本地
+   ```bash
+   git clone <仓库地址>
+   ```
+2. 使用微信开发者工具打开项目
+3. 在 `app.js` 和 `cloudfunctions/excel/index.js` 中替换为你的云环境ID
+4. 部署云函数（`excel`、`cloudFunction`、`getUsers`）到微信云开发环境
+5. 运行小程序即可开始使用
+
+## 注意事项
+- 确保已开通微信云开发服务
+- 项目依赖的 `wx-server-sdk` 和 `node-xlsx` 会通过npm自动安装，无需额外配置
+- 开发过程中请遵守微信小程序开发规范及相关法律法规
+
+## 许可证
+本项目采用 [ISC许可证](LICENSE) 进行许可。
