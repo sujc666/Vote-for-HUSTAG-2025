@@ -1,0 +1,123 @@
+<!-- 页面内容 -->
+<!-- 真机调试问题 -->
+<!-- 1.导航栏文字不居中 -->
+<view wx:if="{{showAdmin}}">
+  <image style="position: absolute;width: 100%;height: 100%; z-index: -1;" src="../../image/背景.jpg"></image>
+  <view class="page-body-text-au" style="padding-bottom:20rpx;">
+		<text decode="true">
+&emsp;&emsp;华中科技大学学生社团指导中心，是由校团委学生社团管理部具体管理指导的，<text class="stress">协助服务指导全校学生社团</text>的校级学生组织。社指与全校百余个学生社团保持密切互动，主要职能包含：协助服务指导全校学生社团建设，组织学生社团大型校园活动，助力建设“有品德，有品质，有品位”的校园学生社团文化，助力华中大学子德智体美劳全面发展的综合素质和创新能力提升。自成立至今，社指一直以<text class="stress">“增大学景，滋大学情，弘大学德，扬大学名”</text>为不懈追求的目标；以<text class="stress">“服务学生社团发展，服务校园文化繁荣”</text>为恒久不变的宗旨！
+		</text>
+	</view>
+  <image src="../../image/微仔.png" mode="widthFix" />
+  <button bindtap="jump1">查看部门</button>
+</view>
+
+<view wx:else>
+<view wx:if="{{ on }}" class="first">U{{userID}},</view>
+<view class="huanying">
+<view>欢迎参加社指大会!</view>
+</view>
+<view>
+<image src="../../image/微仔.png" class="tupian"/>
+<image style="position: absolute;width: 100%;height: 100%; z-index: -1;" src="../../image/背景.jpg"></image>
+  <view wx:if="{{ popover }}" class="back"></view>
+<!-- 弹窗内容 -->
+  <view wx:if="{{ popover }}" class="popover"> 
+    <view class="xuehao"><text>请输入你的学号:</text></view>
+    <view class="U"><text>U</text></view>
+    <view class="input_out">
+      <view class="input">
+        <input id="userID" type="number" bindinput="IDInput" bindblur="nonum" placeholder="请输入九位数字"/>
+      </view>
+    </view>
+    <view><button id="bth" bind:tap="hide_get" style="color: rgb(44, 44, 44);">进 入 投 票</button></view>
+  <image style="position: absolute;width: 100%;height: 100%; z-index: -1;" src="../../image/背景.jpg"></image>
+ </view>
+ <!-- 弹窗内容终 -->
+ 
+<!-- 投票按钮 -->
+<view >
+<image id="bth2" bind:tap="gototoupiao" bind:touchstart="touch" capture-bind:touchend="off" src="../../image/进入按钮.png"/>
+</view>
+<view class="notouch" wx:if="{{col==1}}"></view>
+<view class="touch" wx:if="{{col==2}}"></view>
+
+</view>
+<!-- 下拉框 -->
+<view class="select-container">
+  <!-- 部门选择 -->
+  <view class="select-wrapper" bindtap="bindShowMsg1"> 
+    <view class="select-label">部门</view>
+    <view class="select-content">
+      <text>{{initial1}}</text>
+      <image class="select-arrow" src="../../image/下拉框按钮.png" 
+             style="transform: {{select1 ? 'rotate(180deg)' : 'rotate(0)'}}; transition: transform 0.3s ease;"/>
+    </view>
+  </view>
+
+  <!-- 节目选择 -->
+  <view class="select-wrapper" bindtap="bindShowMsg2" wx:if="{{initial1 !== '请选择节目'}}">
+    <view class="select-label">节目</view>
+    <view class="select-content">
+      <text>{{initial2}}</text>
+      <image class="select-arrow" src="../../image/下拉框按钮.png" 
+             style="transform: {{select2 ? 'rotate(180deg)' : 'rotate(0)'}}; transition: transform 0.3s ease;"/>
+    </view>
+  </view>
+
+  <!-- 下拉列表（部门） -->
+  <view class="select-dropdown" wx:if="{{select1}}">
+    <view class="select-list">
+      <view class="select-item" bindtap="mySelect" data-name="综合事务部">综合事务部</view>
+      <view class="select-item" bindtap="mySelect" data-name="人力资源部">人力资源部</view>
+      <view class="select-item" bindtap="mySelect" data-name="社团发展部">社团发展部</view>
+      <view class="select-item" bindtap="mySelect" data-name="社团事务部">社团事务部</view>
+      <view class="select-item" bindtap="mySelect" data-name="媒体部">媒体部</view>
+      <view class="select-item" bindtap="mySelect" data-name="宣传部">宣传部</view>
+      <view class="select-item" bindtap="mySelect" data-name="新媒体工作室">新媒体工作室</view>
+      <view class="select-item" bindtap="mySelect" data-name="数字媒体部">数字媒体部</view>
+      <view class="select-item" bindtap="mySelect" data-name="文艺拓展部">文艺拓展部</view>
+    </view>
+  </view>
+</view>
+
+ <!--  
+<view class="select1">
+<text>部门</text>
+</view>
+<view class="select2">
+<text>节目</text>
+</view>
+<view class='selectlist' bindtap='bindShowMsg1'>
+        <text>{{initial1}}</text>
+        <image id="bth3" src="../../image/下拉框按钮.png"/>
+</view>
+<view class='selectlist2' >
+        <text>{{initial2}}</text>
+        <image id="bth3" src="../../image/下拉框按钮.png"/>
+</view> 
+<!-- 下拉需要显示的列表 --> 
+    <!-- <view class="select_box" wx:if="{{select1}}"> 
+        <view class="select_one" bindtap="mySelect" data-name="综合事务部"><text class="xuanxiang">综合事务部</text></view>
+        <view class="divLine"></view>
+        <view class="select_one" bindtap="mySelect" data-name="人力资源部"><text class="xuanxiang">人力资源部</text></view>
+        <view class="divLine"></view>
+        <view class="select_one" bindtap="mySelect" data-name="社团发展部"><text class="xuanxiang">社团发展部</text></view>
+        <view class="divLine"></view>
+        <view class="select_one" bindtap="mySelect" data-name="社团事务部"><text class="xuanxiang">社团事务部</text></view>
+        <view class="divLine"></view>
+        <view class="select_one" bindtap="mySelect" data-name="媒体部"><text class="xuanxiang">媒体部</text></view>
+        <view class="divLine"></view>
+        <view class="select_one" bindtap="mySelect" data-name="宣传部"><text class="xuanxiang">宣传部</text></view>
+        <view class="divLine"></view>
+        <view class="select_one" bindtap="mySelect" data-name="新媒体工作室"><text class="xuanxiang">新媒体工作室</text></view>
+        <view class="divLine"></view>
+        <view class="select_one" bindtap="mySelect" data-name="数字媒体部"><text class="xuanxiang">数字媒体部</text></view>
+        <view class="divLine"></view>
+        <view class="select_one" bindtap="mySelect" data-name="文艺拓展部"><text class="xuanxiang">文艺拓展部</text></view>
+    </view> 
+  -->
+    
+<!-- 水印 -->
+</view> 
+<view class="shuiyin"><text>Made with ❤️ By 数字媒体部</text></view>

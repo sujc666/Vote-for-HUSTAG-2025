@@ -1,0 +1,8 @@
+<!--index.wxml-->
+<image style="position: absolute;width: 100%;height: 100%; z-index: -1;" src="../../image/背景.jpg"></image>
+<view class="page-body-text-au" style="padding-bottom:20rpx;">
+		<text decode="true">
+&emsp;&emsp;华中科技大学学生社团指导中心，是由校团委学生社团管理部具体管理指导的，<text class="stress">协助服务指导全校学生社团</text>的校级学生组织。社指与全校百余个学生社团保持密切互动，主要职能包含：协助服务指导全校学生社团建设，组织学生社团大型校园活动，助力建设“有品德，有品质，有品位”的校园学生社团文化，助力华中大学子德智体美劳全面发展的综合素质和创新能力提升。自成立至今，社指一直以<text class="stress">“增大学景，滋大学情，弘大学德，扬大学名”</text>为不懈追求的目标；以<text class="stress">“服务学生社团发展，服务校园文化繁荣”</text>为恒久不变的宗旨！
+		</text>
+	</view>
+  

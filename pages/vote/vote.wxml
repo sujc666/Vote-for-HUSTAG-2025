@@ -1,0 +1,186 @@
+<!--pages/vote/vote.wxml-->
+<!-- 背景图片导入 -->
+<view wx:if="{{showAdmin}}">
+  <view class="page-body-text-au">
+  <view class="text-bold">
+		<text> 对外事务部
+
+    </text>
+		<text >主要职能</text>
+  </view>
+		<text>
+1. 负责社指与其他高校各项联络交流
+2. 负责与各院系、其他学生组织工作对接
+3. 负责社指内部各部门间素质拓展与交流
+4. 负责社指主持人队、礼仪队的建设与管理
+        </text>
+  <view class="text-bold">
+		<text>需要你
+    </text></view>
+		<text>
+沟通能力强
+热爱学生工作
+喜欢主持、礼仪
+		</text>
+	</view>
+	<view class="page-body-text-au">
+		<view class="text-bold">
+		<text >办公室
+
+    </text>
+		<text >主要职能</text>
+  </view>
+		<text>
+1.负责社指财务与报账工作
+2.负责物资和办公室管理
+3.负责部门会议筹备和记录、社指制度修订和年鉴编写
+4.负责与各部门协调对接，协助大型活动开展
+		</text>
+    <view class="text-bold">
+		<text>需要你
+    </text></view>
+		<text>
+有责任心、有热情
+有条理、有耐心
+工作认真细致
+        </text>
+	</view>
+<view class="page-body-text-au">
+  <view class="text-bold">
+		<text >人力资源部
+
+    </text>
+		<text >主要职能</text>
+  </view>
+		<text>
+      1. 负责社指招新，及社指个人信息管理
+2. 负责大型活动中人力资源的调配
+3. 负责对社指各部门营员进行绩效考核
+4. 负责定期组织对社指成员开展培训
+        </text>
+  <view class="text-bold">
+		<text>需要你
+    </text></view>
+		<text>
+      责任心、细心、耐心
+勇于沟通、热心学生工作
+		</text>
+	</view>
+  <view class="page-body-text-au">
+  <view class="text-bold">
+		<text >社团发展部
+
+    </text>
+		<text >主要职能</text>
+  </view>
+		<text>
+      1. 承办多个与学生社团相关的重大活动：社团进军营（军训期间）、百团大战、学生社团文化嘉年华（游园会），为各学生社团提供展示学生社团文化，招新的平台。
+2. 与各学生社团进行对接，整理学生社团活动信息，协助学生社团工作。
+3. 整学年内承办学生社团文化节系列活动展开，收集各学生社团想要举办的活动，并提供相应帮助。
+        </text>
+  <view class="text-bold">
+		<text>需要你
+    </text></view>
+		<text>
+      对学生社团活动有兴趣
+工作热情高
+责任感强
+		</text>
+	</view>
+  <view class="page-body-text-au">
+  <view class="text-bold">
+		<text >社团事务部
+
+    </text>
+		<text >主要职能</text>
+  </view>
+		<text>
+      1. 负责学生社团基础事务的服务对接
+2. 负责协助星级学生社团评选等评优工作
+3. 负责协助开展学生社团负责人例会
+4. 负责协助指导学生社团的注册登记（成立、年审、注销等）
+        </text>
+  <view class="text-bold">
+		<text>需要你
+    </text></view>
+		<text>
+      交流沟通能力强
+整理归纳能力强
+喜欢与学生社团对接沟通
+工作严谨认真
+		</text>
+	</view>
+</view>
+<view wx:else>
+<view class="page" >
+  <image src="../../image/背景.jpg"></image>
+</view>
+<!-- 文本输入 -->
+<view class="club_name">{{initial1}}</view>
+<view class="Name">{{initial2}}</view>
+<view class="point">打分</view>
+<!-- 打分条 -->
+<slider bindchange="sliderchanging" class="slider" value="{{point}}" min="0" max="10" step="1" block-color="white" backgroundColor="#aaaeb0" activeColor="#7ddda2" block-size="22" show-value="true"></slider>
+<!-- 最值标注 -->
+<view class='flex-wrp-row item'>
+    <view class='item-left flex-wrp-row'>
+      <text class='text'>0</text>
+    </view>
+    <view class='item-right flex-wrp-row'>
+      <text class='text'>10</text>
+    </view>
+  </view>
+
+<view class="special">突出特点（多选）</view>
+<!-- 多选按钮组件 -->
+<view>
+  <checkbox-group name="checkbox" class="check">
+    <label 
+      bindtap='clicks' 
+      wx:for="{{checks}}" 
+      wx:key="index" 
+      wx:for-index="index" 
+      data-index="{{index}}" 
+      class='{{item.checked ? "is_checked" : ""}}'
+    >
+      <checkbox 
+        value="{{item.name}}" 
+        data-val="{{item.name}}" 
+        hidden="true" 
+        checked="{{item.checked}}" 
+      />
+      {{item.name}}
+    </label>
+  </checkbox-group>
+</view>
+<!-- 提交投票按钮 -->
+<view class="bottom-btn">
+  <button round  class="button1" bindtap='jumpToDetail' style="background-color: #80e4a6;  color:rgb(44, 44, 44); font-weight: 600;">提交结果</button>
+</view>
+</view>
+
+<!-- 水印 -->
+<view class="shuiyin">Made with ❤️ By 数字媒体部</view>
+
+<!-- 投票成功庆祝动画层 -->
+<view class="celebration-overlay" wx:if="{{showCelebration}}" bindtap="closeCelebration">
+  <view class="celebration-content">
+    <!-- Logo 在最上面 -->
+    <view class="celebration-logo">
+      <image src="/image/logo.png" />
+    </view>
+    <!-- 四行口号，用统一 class -->
+    <view class="slogan animate">激情澎湃</view>
+    <view class="slogan animate">社团地带</view>
+    <view class="slogan animate">愿我 AG</view>
+    <view class="slogan animate">荣耀常在</view>
+    <!-- 可选：加个🎉或✨图标 -->
+    <view class="emoji">🎉🎉🎉</view>
+    <!-- 可选：加个“点击返回”提示 -->
+    <view class="tap-hint">轻触屏幕返回首页</view>
+  </view>
+</view>
+
+
+
+
