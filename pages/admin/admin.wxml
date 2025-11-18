@@ -1,0 +1,118 @@
+<view class="admin-container">
+  <!-- 标题 -->
+  <view class="admin-title">管理员控制台</view>
+
+  <!-- 投票开关区域 -->
+  <view class="section">
+    <view class="section-title">部门投票开关</view>
+    <view class="switch-list">
+      <view wx:for="{{departments}}" wx:key="*this" class="switch-item">
+        <text class="dept-name">{{item}}</text>
+        <switch
+          class="dept-switch"
+          checked="{{status[item]}}"
+          bindchange="toggleDept"
+          data-dept="{{item}}"
+          disabled="{{globalClosed}}"
+        />
+      </view>
+    </view>
+  </view>
+
+  <!-- 统计数据区域 -->
+  <view class="section">
+    <view class="section-title">投票统计结果</view>
+    <view class="stats-list">
+      <!-- 部门统计卡片 -->
+      <view wx:for="{{departments}}" wx:key="*this" class="stat-card">
+        <!-- 部门标题（可点击展开详情） -->
+        <view class="stat-header" bindtap="viewDeptDetails" data-dept="{{item}}">
+          <text class="stat-dept-name">{{item}}</text>
+          <image class="expand-icon" 
+            src="../../image/下拉框按钮.png"
+            style="width: 36rpx; height: 36rpx; margin-left: 10rpx; transform: rotate({{activeDept === item ? '180deg' : '0deg'}});"
+          />
+        </view>
+
+        <!-- 基础统计信息 -->
+        <view class="stat-row">
+          <text class="stat-label">总人数:</text>
+          <text class="stat-value">{{stats[item].count}}</text>
+        </view>
+        <view class="stat-row">
+          <text class="stat-label">总分:</text>
+          <text class="stat-value">{{stats[item].totalScore}}</text>
+        </view>
+        <view class="stat-row">
+          <text class="stat-label">平均分:</text>
+          <text class="stat-value avg-score">{{stats[item].avgScore}}</text>
+        </view>
+
+        <!-- 展开时显示详细信息 -->
+        <view wx:if="{{activeDept === item}}" class="detail-expansion">
+          <!-- 突出特点统计（按中文名称） -->
+          <view class="features-title">突出特点票数</view>
+          <view class="feature-list">
+            <!-- 直接按顺序映射 -->
+            <view class="feature-item">
+              <text class="feature-name">服道化美观</text>
+              <text class="feature-count">票数: {{stats[item].features.Characteristic0}}</text>
+            </view>
+            <view class="feature-item">
+              <text class="feature-name">完成度高</text>
+              <text class="feature-count">票数: {{stats[item].features.Characteristic1}}</text>
+            </view>
+            <view class="feature-item">
+              <text class="feature-name">演技好</text>
+              <text class="feature-count">票数: {{stats[item].features.Characteristic2}}</text>
+            </view>
+            <view class="feature-item">
+              <text class="feature-name">协作默契</text>
+              <text class="feature-count">票数: {{stats[item].features.Characteristic3}}</text>
+            </view>
+            <view class="feature-item">
+              <text class="feature-name">剧情合理</text>
+              <text class="feature-count">票数: {{stats[item].features.Characteristic4}}</text>
+            </view>
+            <view class="feature-item">
+              <text class="feature-name">主题明确有深度</text>
+              <text class="feature-count">票数: {{stats[item].features.Characteristic5}}</text>
+            </view>
+          </view>
+
+          <!-- 奖项提示（可选，帮助管理员快速判断） -->
+          <view class="awards-summary">
+            <view class="award-item">
+              <text>🏆 最佳舞台奖候选: </text>
+              <text>{{stats[item].features.Characteristic0 + stats[item].features.Characteristic1}} 票</text>
+            </view>
+            <view class="award-item">
+              <text>🎭 最佳演绎奖候选: </text>
+              <text>{{stats[item].features.Characteristic2 + stats[item].features.Characteristic3}} 票</text>
+            </view>
+            <view class="award-item">
+              <text>📜 最佳主题奖候选: </text>
+              <text>{{stats[item].features.Characteristic4 + stats[item].features.Characteristic5}} 票</text>
+            </view>
+          </view>
+
+          <!-- 详细投票记录（如果你实现了 voteDetails 加载） -->
+          <!-- 注意：你目前的 admin.js 没有加载 voteDetails，此处保留结构但可注释 -->
+          <!--
+          <view class="details-title">投票记录:</view>
+          <view class="votes-list">
+            <view wx:for="{{voteDetails[item] || []}}" wx:key="index" class="vote-item">
+              <text class="vote-user">用户: {{item.UserID}}</text>
+              <text class="vote-score">评分: {{item.Score}}</text>
+              <text class="vote-time">时间: {{item.time}}</text>
+            </view>
+            <view wx:if="{{!voteDetails[item] || voteDetails[item].length === 0}}" class="no-data">
+              暂无投票数据
+            </view>
+          </view>
+          -->
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

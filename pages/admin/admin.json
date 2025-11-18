@@ -1,0 +1,6 @@
+{
+  "usingComponents": {},
+  "navigationBarTitleText": "管理员控制台",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark"
+}

@@ -55,5 +55,6 @@
   "appid": "wxeb30e1f4cb0d31c6",
   "cloudbaseRoot": "cloud/",
   "cloudfunctionRoot": "cloudfunctions/",
-  "simulatorPluginLibVersion": {}
+  "simulatorPluginLibVersion": {},
+  "cloudfunctionTemplateRoot": "cloudfunctionTemplate/"
 }

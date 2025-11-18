@@ -5,7 +5,7 @@ var Results_time = util.formatTime(new Date())
 var Results_Department = ''
 var Results_Program = ''
 var Results_Score = 7
-var Results_Characteritic = []
+var Results_Characteritic = ["服道化美观", "完成度高", "演技好", "协作默契", "剧情合理", "主题明确有深度"]
 Page({
   
   /**
@@ -52,7 +52,7 @@ Page({
     wx.showModal({
       title: '确定投票',
       content: '每部手机仅可为每个部门投出一票',
-      success: function (res) {
+      success: async function (res) { // 这里添加 async
         if (res.confirm) {
           console.log('用户点击确定');
           console.log(Results_Department);
@@ -61,7 +61,29 @@ Page({
           console.log(Results_Characteritic);
           console.log(Results_time);
   
-          // ✅ 修复点：add() 的参数必须是一个对象 { data: ..., success: ..., fail: ... }
+          // 先检查部门投票是否开启
+          try {
+            const db = wx.cloud.database();
+            const deptRes = await db.collection('vote_control').doc(Results_Department).get();
+            if (!deptRes.data?.enabled) {
+              wx.showToast({
+                title: '该部门投票已关闭',
+                icon: 'error',
+                duration: 2000
+              });
+              return; // 关闭状态直接返回，不提交投票
+            }
+          } catch (err) {
+            console.error('检查投票状态失败:', err);
+            wx.showToast({
+              title: '验证失败',
+              icon: 'error',
+              duration: 2000
+            });
+            return;
+          }
+  
+          // 验证通过，提交投票
           wx.cloud.database().collection('Results').add({
             data: {
               UserID: wx.getStorageSync('userID'),
@@ -83,17 +105,14 @@ Page({
               time: Results_time,
             },
             success: function () {
-              // ✅ 保留你的 showToast 逻辑，并加入庆祝动画
               wx.showToast({
                 title: '提交成功',
                 duration: 500,
                 success: function () {
-                  // 不再直接跳转，而是先显示庆祝动画
                   const pages = getCurrentPages();
                   const currentPage = pages[pages.length - 1];
                   currentPage.setData({ showCelebration: true });
   
-                  // 4秒后自动跳转（保留你的跳转逻辑）
                   currentPage.returnTimer = setTimeout(function () {
                     wx.reLaunch({
                       url: '../home/home'
@@ -117,6 +136,7 @@ Page({
       }
     });
   },
+
 clicks: function (e) {
   let index = e.currentTarget.dataset.index;
   let arrs = this.data.checks;
@@ -152,8 +172,8 @@ clicks: function (e) {
     const info = wx.getAccountInfoSync();
     // 实时判断：只有 develop 才显示审核页，开发时使用 false
     this.setData({
-      // showAdmin: false 
-      showAdmin: info.miniProgram.envVersion === 'develop'
+      showAdmin: false 
+      // showAdmin: info.miniProgram.envVersion === 'develop'
     });
     console.log(this.data.showAdmin);
   },

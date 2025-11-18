@@ -15,7 +15,8 @@
 <view wx:else>
 <view wx:if="{{ on }}" class="first">U{{userID}},</view>
 <view class="huanying">
-<view>欢迎参加社指大会!</view>
+<view>2025-2026学年</view>
+<view>社指迎新大会欢迎您!</view>
 </view>
 <view>
 <image src="../../image/微仔.png" class="tupian"/>
@@ -24,7 +25,7 @@
 <!-- 弹窗内容 -->
   <view wx:if="{{ popover }}" class="popover"> 
     <view class="xuehao"><text>请输入你的学号:</text></view>
-    <view class="U"><text>U</text></view>
+    <view class="U"><text>U/M/D</text></view>
     <view class="input_out">
       <view class="input">
         <input id="userID" type="number" bindinput="IDInput" bindblur="nonum" placeholder="请输入九位数字"/>

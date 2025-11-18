@@ -1,0 +1,144 @@
+/* 管理员页面容器 */
+.admin-container {
+  padding: 20rpx;
+  background-color: #f5f5f5; /* 与 home 背景色一致 */
+  min-height: 100vh;
+}
+
+/* 标题样式 */
+.admin-title {
+  font-family: Microsoft YaHei UI;
+  font-size: 44rpx;
+  font-weight: 700;
+  text-align: center;
+  margin: 20rpx 0 40rpx;
+  color: #333;
+}
+
+/* 区域容器 */
+.section {
+  background-color: #fff; /* 白色背景 */
+  border-radius: 20rpx; /* 圆角 */
+  padding: 30rpx;
+  margin-bottom: 40rpx;
+  box-shadow: 0 4rpx 10rpx rgba(0, 0, 0, 0.05); /* 阴影 */
+}
+
+.section-title {
+  font-family: Microsoft YaHei UI;
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 25rpx;
+}
+
+/* 投票开关列表 */
+.switch-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx; /* 间距 */
+}
+
+.switch-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0; /* 分割线 */
+}
+
+.switch-item:last-child {
+  border-bottom: none;
+}
+
+.dept-name {
+  font-family: Microsoft YaHei UI;
+  font-size: 32rpx;
+  color: #555;
+}
+
+.dept-switch {
+  transform: scale(0.8); /* 缩小switch大小 */
+}
+
+/* 统计卡片列表 */
+.stats-list {
+  display: flex;
+  flex-direction: column;
+  gap: 25rpx; /* 间距 */
+}
+
+.stat-card {
+  background-color: #fafafa; /* 浅灰色背景 */
+  border-radius: 16rpx; /* 圆角 */
+  padding: 25rpx;
+  border: 1rpx solid #e8e8e8; /* 边框 */
+}
+
+.stat-header {
+  margin-bottom: 15rpx;
+}
+
+.stat-dept-name {
+  font-family: Microsoft YaHei UI;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8rpx;
+  font-size: 28rpx;
+  color: #666;
+}
+
+.stat-label {
+  font-weight: 500;
+}
+
+.stat-value {
+  color: #1890ff; /* 蓝色数值 */
+}
+
+.avg-score {
+  color: #52c41a; /* 绿色平均分 */
+}
+
+.features-title {
+  font-family: Microsoft YaHei UI;
+  font-size: 28rpx;
+  font-weight: bold;
+  margin: 15rpx 0 8rpx;
+  color: #333;
+}
+
+.feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx; /* 间距 */
+}
+
+.feature-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4rpx 0;
+}
+
+.feature-name {
+  font-size: 26rpx;
+  color: #555;
+  flex: 1;
+}
+
+.feature-details {
+  display: flex;
+  gap: 15rpx; /* 间距 */
+}
+
+.feature-count, .feature-ratio {
+  font-size: 24rpx;
+  color: #777;
+}

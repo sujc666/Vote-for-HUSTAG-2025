@@ -3,7 +3,7 @@
 <view wx:if="{{showAdmin}}">
   <view class="page-body-text-au">
   <view class="text-bold">
-		<text> 对外事务部
+		<text>综合事务部
 
     </text>
 		<text >主要职能</text>
