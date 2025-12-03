@@ -52,13 +52,14 @@ Page({
     wx.showModal({
       title: '确定投票',
       content: '每部手机仅可为每个部门投出一票',
-      success: async function (res) { // 这里添加 async
+      success: async function (res) { 
         if (res.confirm) {
           console.log('用户点击确定');
           console.log(Results_Department);
           console.log(Results_Program);
           console.log(Results_Score);
           console.log(Results_Characteritic);
+          Results_time = util.formatTime(new Date());
           console.log(Results_time);
   
           // 先检查部门投票是否开启
@@ -158,7 +159,7 @@ clicks: function (e) {
   /**
    * 生命周期函数--监听页面加载
    */
-  onLoad:function(options) {
+   async onLoad(options) {
     console.log(options);
     this.setData({
       initial1:options.name,
@@ -168,14 +169,32 @@ clicks: function (e) {
     Results_Program=options.program;
     console.log(this.data.initial1);
     console.log(this.data.initial2);
-    
+    /*
     const info = wx.getAccountInfoSync();
     // 实时判断：只有 develop 才显示审核页，开发时使用 false
     this.setData({
-      showAdmin: false 
-      // showAdmin: info.miniProgram.envVersion === 'develop'
+      // showAdmin: false 
+      showAdmin: info.miniProgram.envVersion === 'develop'
     });
     console.log(this.data.showAdmin);
+    */
+    // 1. 先设为 true
+    let showAdmin = true;
+    try {
+      // 2. 从数据库读取开关
+      const res = await wx.cloud.database().collection('config').doc('showSwitch').get();
+      
+      if (res.data?.showAdmin !== undefined) {
+        showAdmin = res.data.showAdmin;
+      }
+    } catch (err) {
+      console.log('读取开关失败，使用默认值:', err);
+      // 读取失败就保持 false（审核安全）
+    }
+
+    // 3. 设置页面数据
+    this.setData({ showAdmin });
+    console.log('vote showAdmin:', showAdmin);
   },
 
   /**

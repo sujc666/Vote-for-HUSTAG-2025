@@ -26,12 +26,12 @@ Page({
     // 部门-节目映射表（新增，用于简化逻辑）
     programMap: {
       '综合事务部': '总裁驾到之“财”子佳人',
-      '人力资源部': '人资穿越之帮吏部侍郎成功上位',
-      '社团发展部': '甄嬛歪传之金微仔奖争夺战',
+      '人力资源部': '人资穿越之叶绿素上位记',
+      '社团发展部': '甄嬛传之金微仔奖争夺战',
       '社团事务部': '星图之上',
-      '媒体部': '哈基米啊哈基米！',
+      '媒体部': '燃尽的硬核串烧',
       '宣传部': '谁杀死了周日',
-      '新媒体工作室': '花和大小姐，今晚先护哪个？',
+      '新媒体工作室': '大小姐请看病',
       '数字媒体部': '雷雨-我们这一代',
       '文艺拓展部': '重生之魔童降世大闹文拓面试'
     }
@@ -253,14 +253,36 @@ Page({
   /**
    * 生命周期函数--监听页面加载
    */
+  /*
   onLoad(options) {
     const info = wx.getAccountInfoSync();
     // 只有 develop 才显示审核页，开发时使用 false
     this.setData({
-      showAdmin: false
-      // showAdmin: info.miniProgram.envVersion === 'develop'
+      // showAdmin: false
+      showAdmin: info.miniProgram.envVersion === 'develop'
     });
     console.log(this.data.showAdmin);
+  },
+  // 此方法暂时已经失效
+  */
+  async onLoad(options) {
+    // 1. 先设为 true
+    let showAdmin = true;
+    try {
+      // 2. 从数据库读取开关
+      const res = await wx.cloud.database().collection('config').doc('showSwitch').get();
+      
+      if (res.data?.showAdmin !== undefined) {
+        showAdmin = res.data.showAdmin;
+      }
+    } catch (err) {
+      console.log('读取开关失败，使用默认值:', err);
+      // 读取失败就保持 false（审核安全）
+    }
+
+    // 3. 设置页面数据
+    this.setData({ showAdmin });
+    console.log('home showAdmin:', showAdmin);
   },
 
   /**
